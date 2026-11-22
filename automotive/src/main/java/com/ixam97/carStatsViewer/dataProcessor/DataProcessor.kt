@@ -198,19 +198,23 @@ class DataProcessor {
                 else null
             }
 
+            val batteryLevel = carPropertiesData.BatteryLevel.value.asSafeFloatProperty()
+            val batteryCapacity = staticVehicleData.batteryCapacity
+            val currentBatteryCapacity = carPropertiesData.CurrentBatteryCapacity.value.asSafeFloatProperty()
+
             realTimeData = realTimeData.copy(
                 speed = carPropertiesData.CurrentSpeed.value.asSafeFloatProperty().let { it?.absoluteValue },
                 power = carPropertiesData.CurrentPower.value.asSafeFloatProperty().let { if (it == null) null else it * emulatorPowerSign },
-                batteryLevel = carPropertiesData.BatteryLevel.value.asSafeFloatProperty(),
-                stateOfCharge = carPropertiesData.BatteryLevel.value.asSafeFloatProperty().let { batteryLevel ->
-                    staticVehicleData.batteryCapacity.let { batteryCapacity ->
-                        if (batteryCapacity != null && batteryCapacity > 0f && batteryLevel != null)
-                            batteryLevel / batteryCapacity
-                        else null
-                    }
-                },
+                batteryLevel = batteryLevel,
+                stateOfCharge = if (batteryCapacity != null && batteryLevel != null && batteryCapacity > 0) {
+                    batteryLevel / batteryCapacity
+                } else null,
+                currentStateOfCharge = if (currentBatteryCapacity != null && batteryLevel != null && currentBatteryCapacity > 0) {
+                    batteryLevel / currentBatteryCapacity
+                } else null,
                 ambientTemperature = carPropertiesData.CurrentAmbientTemperature.value.asSafeFloatProperty(),
                 avgBatteryTemperature = carPropertiesData.CurrentAvgBatteryTemperature.value.asSafeFloatProperty(),
+                currentBatteryCapacity = currentBatteryCapacity,
                 // speed = if (carPropertiesData.CurrentSpeed.value == null) null else ((carPropertiesData.CurrentSpeed.value as Float?)?: 0f).absoluteValue,
                 // power = if (carPropertiesData.CurrentPower.value == null) null else emulatorPowerSign * ((carPropertiesData.CurrentPower.value as Float?)?: 0f),
                 // batteryLevel = if (carPropertiesData.BatteryLevel.value == null) null else (carPropertiesData.BatteryLevel.value as Float?)?: 0f,

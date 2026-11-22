@@ -18,8 +18,11 @@ class PerformanceViewModel: ViewModel() {
         val selectedGear: Int? = null,
         val ignitionState: Int? = null,
         val chargePortConnected: Boolean? = null,
+        val infoBatteryCapacity: Float? = null,
+        val currentBatteryCapacity: Float? = null,
         val batteryLevel: Float? = null,
         val stateOfCharge: Float? = null,
+        val currentStateOfCharge: Float? = null,
         val ambientTemperature: Float? = null,
         val avgBatteryTemperature: Float? = null,
     ) {
@@ -40,6 +43,13 @@ class PerformanceViewModel: ViewModel() {
                 }",
                 "Ignition State: ${IgnitionState.nameMap[ignitionState] ?: "Unavailable"}",
                 "Charge port connected: ${chargePortConnected ?: "Unavailable"}",
+                "Battery capacity: ${
+                    if (infoBatteryCapacity == null) "Unavailable"
+                    else "$infoBatteryCapacity Wh"
+                }${
+                    if (currentBatteryCapacity != null) " ($currentBatteryCapacity Wh)"
+                    else ""
+                }",
                 "Battery level: ${
                     if (batteryLevel == null) "Unavailable"
                     else "$batteryLevel Wh"
@@ -47,6 +57,9 @@ class PerformanceViewModel: ViewModel() {
                 "State of Charge: ${
                     if (stateOfCharge == null) "Unavailable"
                     else decFormat.format(stateOfCharge * 100) + "%"
+                }${
+                    if (currentStateOfCharge != null) " (${decFormat.format(currentStateOfCharge * 100) + "%"})"
+                    else ""
                 }",
                 "Ambient temperature: ${
                     if (ambientTemperature == null) "Unavailable"
@@ -72,8 +85,11 @@ class PerformanceViewModel: ViewModel() {
                     selectedGear = it.selectedGear,
                     ignitionState = it.ignitionState,
                     chargePortConnected = it.chargePortConnected,
+                    infoBatteryCapacity = CarStatsViewer.dataProcessor.staticVehicleData.batteryCapacity,
+                    currentBatteryCapacity = it.currentBatteryCapacity,
                     batteryLevel = it.batteryLevel,
                     stateOfCharge = it.stateOfCharge,
+                    currentStateOfCharge = it.currentStateOfCharge,
                     ambientTemperature = it.ambientTemperature,
                     avgBatteryTemperature = it.avgBatteryTemperature
                 )

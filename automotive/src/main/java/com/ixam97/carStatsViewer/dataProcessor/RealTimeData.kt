@@ -12,8 +12,10 @@ data class RealTimeData(
     val chargePortConnected: Boolean? = null,
     val batteryLevel: Float? = null,
     val stateOfCharge: Float? = null,
+    val currentStateOfCharge: Float? = null,
     val ambientTemperature: Float? = null,
     val avgBatteryTemperature: Float? = null,
+    val currentBatteryCapacity: Float? = null,
     val lat: Float? = null,
     val lon: Float? = null,
     val alt: Float? = null

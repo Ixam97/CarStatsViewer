@@ -21,6 +21,8 @@ class CarPropertiesData {
     val CurrentAmbientTemperature = CarProperty( VehiclePropertyIds.ENV_OUTSIDE_TEMPERATURE)
     /** Current average battery temperature */
     val CurrentAvgBatteryTemperature = CarProperty(VehiclePropertyIds.EV_BATTERY_AVERAGE_TEMPERATURE)
+    /** Current max battery capacity */
+    val CurrentBatteryCapacity = CarProperty(VehiclePropertyIds.EV_CURRENT_BATTERY_CAPACITY)
 
     // Updater return values
     /** Value was updated */
@@ -92,7 +94,8 @@ class CarPropertiesData {
         BatteryLevel.propertyId to BatteryLevel,
         CurrentIgnitionState.propertyId to CurrentIgnitionState,
         CurrentAmbientTemperature.propertyId to CurrentAmbientTemperature,
-        CurrentAvgBatteryTemperature.propertyId to CurrentAvgBatteryTemperature
+        CurrentAvgBatteryTemperature.propertyId to CurrentAvgBatteryTemperature,
+        CurrentBatteryCapacity.propertyId to CurrentBatteryCapacity
     )
 
 }
