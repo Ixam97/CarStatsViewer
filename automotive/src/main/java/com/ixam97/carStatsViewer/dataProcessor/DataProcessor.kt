@@ -201,17 +201,20 @@ class DataProcessor {
             val batteryLevel = carPropertiesData.BatteryLevel.value.asSafeFloatProperty()
             val batteryCapacity = staticVehicleData.batteryCapacity
             val currentBatteryCapacity = carPropertiesData.CurrentBatteryCapacity.value.asSafeFloatProperty()
+            val staticStateOfCharge = if (batteryCapacity != null && batteryLevel != null && batteryCapacity > 0) {
+                batteryLevel / batteryCapacity
+            } else null
+            val currentStateOfCharge = if (currentBatteryCapacity != null && batteryLevel != null && currentBatteryCapacity > 0) {
+                batteryLevel / currentBatteryCapacity
+            } else null
 
             realTimeData = realTimeData.copy(
                 speed = carPropertiesData.CurrentSpeed.value.asSafeFloatProperty().let { it?.absoluteValue },
                 power = carPropertiesData.CurrentPower.value.asSafeFloatProperty().let { if (it == null) null else it * emulatorPowerSign },
                 batteryLevel = batteryLevel,
-                stateOfCharge = if (batteryCapacity != null && batteryLevel != null && batteryCapacity > 0) {
-                    batteryLevel / batteryCapacity
-                } else null,
-                currentStateOfCharge = if (currentBatteryCapacity != null && batteryLevel != null && currentBatteryCapacity > 0) {
-                    batteryLevel / currentBatteryCapacity
-                } else null,
+                stateOfCharge = currentStateOfCharge ?: staticStateOfCharge,
+                staticStateOfCharge = staticStateOfCharge,
+                currentStateOfCharge = currentStateOfCharge,
                 ambientTemperature = carPropertiesData.CurrentAmbientTemperature.value.asSafeFloatProperty(),
                 avgBatteryTemperature = carPropertiesData.CurrentAvgBatteryTemperature.value.asSafeFloatProperty(),
                 currentBatteryCapacity = currentBatteryCapacity,

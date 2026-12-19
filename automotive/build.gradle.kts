@@ -21,8 +21,8 @@ android {
     defaultConfig {
         minSdk = 29
         targetSdk = 37
-        versionCode = 344
-        versionName = "0.29.2.0001"
+        versionCode = 346
+        versionName = "0.29.2.0003"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

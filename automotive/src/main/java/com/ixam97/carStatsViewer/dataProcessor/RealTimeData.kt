@@ -12,6 +12,7 @@ data class RealTimeData(
     val chargePortConnected: Boolean? = null,
     val batteryLevel: Float? = null,
     val stateOfCharge: Float? = null,
+    val staticStateOfCharge: Float? = null,
     val currentStateOfCharge: Float? = null,
     val ambientTemperature: Float? = null,
     val avgBatteryTemperature: Float? = null,
@@ -25,15 +26,15 @@ data class RealTimeData(
     val optimizeDistraction: Boolean get() = speed != null && speed > 0.0
 
     fun isInitialized(): Boolean {
-        return isEssentialInitialized() && isOptionalInitialized()
+        return isEssentialInitialized() // && isOptionalInitialized()
     }
 
     fun isOptionalInitialized(): Boolean {
         return ambientTemperature != null
+        //        && avgBatteryTemperature != null
+        //        && currentBatteryCapacity != null
         // Notice: avgBatteryTemperature is only available on vehicles with API level 35 and higher
         // TODO: Build a system to dynamically react to available properties. Currently, everything is quite hardcoded.
-
-        //         && avgBatteryTemperature != null
     }
 
     fun isEssentialInitialized(): Boolean {

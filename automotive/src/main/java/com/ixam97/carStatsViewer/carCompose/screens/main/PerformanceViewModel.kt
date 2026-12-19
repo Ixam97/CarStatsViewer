@@ -22,6 +22,7 @@ class PerformanceViewModel: ViewModel() {
         val currentBatteryCapacity: Float? = null,
         val batteryLevel: Float? = null,
         val stateOfCharge: Float? = null,
+        val staticStateOfCharge: Float? = null,
         val currentStateOfCharge: Float? = null,
         val ambientTemperature: Float? = null,
         val avgBatteryTemperature: Float? = null,
@@ -55,8 +56,8 @@ class PerformanceViewModel: ViewModel() {
                     else "$batteryLevel Wh"
                 }",
                 "State of Charge: ${
-                    if (stateOfCharge == null) "Unavailable"
-                    else decFormat.format(stateOfCharge * 100) + "%"
+                    if (staticStateOfCharge == null) "Unavailable"
+                    else decFormat.format(staticStateOfCharge * 100) + "%"
                 }${
                     if (currentStateOfCharge != null) " (${decFormat.format(currentStateOfCharge * 100) + "%"})"
                     else ""
@@ -89,6 +90,7 @@ class PerformanceViewModel: ViewModel() {
                     currentBatteryCapacity = it.currentBatteryCapacity,
                     batteryLevel = it.batteryLevel,
                     stateOfCharge = it.stateOfCharge,
+                    staticStateOfCharge = it.staticStateOfCharge,
                     currentStateOfCharge = it.currentStateOfCharge,
                     ambientTemperature = it.ambientTemperature,
                     avgBatteryTemperature = it.avgBatteryTemperature

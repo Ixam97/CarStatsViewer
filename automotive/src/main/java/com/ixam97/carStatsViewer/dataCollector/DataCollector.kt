@@ -123,6 +123,9 @@ class DataCollector: Service() {
             emulatorMode = true
         }
 
+        /** Reading list of available properties */
+        carPropertiesClient?.debugPrintAvailableProperties()
+
         serviceScope.launch {
             if (!initPropertiesWithPermissionCheck()) { stopSelf() }
         }
@@ -396,7 +399,13 @@ class DataCollector: Service() {
     private fun setupOptionalDynamicProperties() {
         InAppLogger.d("[NEO] Attempting to init optional dynamic Properties...")
         carPropertiesClient?.let { carPropertiesClient ->
-            CarProperties.optionalDynamicProperties.forEach { propertyId ->
+            CarProperties.optionalDynamicProperties
+                // .filter { carPropertiesClient.availablePropertyIds().contains(it) }
+                .forEach { propertyId ->
+                if (!carPropertiesClient.availablePropertyIds().contains(propertyId)) {
+                    InAppLogger.w("[NEO] Property ${CarProperties.getNameById(propertyId)} ($propertyId) is not provided by the vehicle!")
+                    return@forEach
+                }
                 if (!carPropertiesClient.registeredProperties.contains(propertyId)) {
                     if (!carPropertiesClient.getCarPropertyUpdates(propertyId)) {
                         val warnMsg =
