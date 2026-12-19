@@ -1,5 +1,9 @@
 # Changelog [EN]:
 
+## 0.29.2
+ - Added a new method to calculate the state of charge on newer Android versions that use different properties.
+ - Testing for avg. battery temperature readings with API Level 35 (Android 15) and newer.
+
 ## 0.29.1
  - Optimized data export performance and added additional progress visualization.
 
@@ -11,6 +15,10 @@
  - Numerous optimizations and adjustments to account for vehicle compatibility.
 
 # Changelog [DE]:
+
+## 0.29.2
+ - Neue Methode zur Berechnung des State of Charge hinzugefügt, die auf neueren Android-Versionen andere Fahrzeugdaten verwendet.
+ - Tests zum auslesen der Batterietemperatur ab API Level 35 (Android 15) und neuer.
 
 ## 0.29.1
  - Der Daten-Export wurde optimiert und um zusätzliche Fortschrittsanzeigen ergänzt.
