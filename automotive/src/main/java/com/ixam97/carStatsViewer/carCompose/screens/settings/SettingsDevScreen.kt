@@ -34,6 +34,7 @@ import androidx.navigation3.runtime.NavKey
 import com.ixam97.carStatsViewer.R
 import com.ixam97.carStatsViewer.carCompose.CarComposeGlobalViewModel
 import com.ixam97.carStatsViewer.carCompose.deviceIsWideScreen
+import com.ixam97.carStatsViewer.carCompose.screens.main.MainScreenNavKey
 import com.ixam97.carStatsViewer.carCompose.theme.badRed
 import com.ixam97.carStatsViewer.carCompose.theme.polestar4ContentPadding
 import com.ixam97.carStatsViewer.compose.RowContentText
@@ -45,6 +46,7 @@ import de.ixam97.carcompose.components.controls.CarButton
 import de.ixam97.carcompose.components.controls.CarButtonDefaults
 import de.ixam97.carcompose.components.controls.CarIconButton
 import de.ixam97.carcompose.components.controls.CarRow
+import de.ixam97.carcompose.components.controls.CarRowBrowsableType
 import de.ixam97.carcompose.components.controls.CarRowSwitch
 import de.ixam97.carcompose.components.controls.CarSegmentedButton
 import de.ixam97.carcompose.components.controls.CarTextField
@@ -117,6 +119,14 @@ fun SettingsDevContent(
             sectionTitle = "General Debugging",
             dividerAtBottom = true,
             listItems = listOf(
+                CarListItem {
+                    CarRow(
+                        title = "New Main Screen Prototype",
+                        browsable = true,
+                        browsableType = CarRowBrowsableType.Default,
+                        onBrowse = { backStack.add(MainScreenNavKey()) }
+                    )
+                },
                 CarListItem {
                     CarRowSwitch(
                         title = "Enable delay loading delays",

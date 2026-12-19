@@ -97,6 +97,9 @@
         <item>[V](0.29.0)</item>
         <item>Der Daten-Export wurde optimiert und um zusätzliche Fortschrittsanzeigen ergänzt.</item>
         <item>[V](0.29.1)</item>
+        <item>Tests zum auslesen der Batterietemperatur ab API Level 35 (Android 15) und neuer.</item>
+        <item>Neue Methode zur Berechnung des State of Charge hinzugefügt, die auf neueren Android-Versionen andere Fahrzeugdaten verwendet.</item>
+        <item>[V](0.29.2)</item>
     </string-array>
 
     <!-- Restart Dialog -->

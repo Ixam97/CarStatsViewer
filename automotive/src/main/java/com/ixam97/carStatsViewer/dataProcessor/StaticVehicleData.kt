@@ -18,4 +18,7 @@ data class StaticVehicleData(
         vehicleMake != null
                 && modelName != null
                 && distanceUnit != null
+    // TODO: Same as on real time data: implement a better system for handling available properties.
+    // Also: Proper preference system for distance units. It appears, Polestar 4 only makes this
+    // available with active screen.
 }

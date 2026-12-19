@@ -14,6 +14,8 @@ object CarProperties {
     const val IGNITION_STATE = VehiclePropertyIds.IGNITION_STATE
     const val ENV_OUTSIDE_TEMPERATURE = VehiclePropertyIds.ENV_OUTSIDE_TEMPERATURE
     const val INFO_EV_BATTERY_CAPACITY = VehiclePropertyIds.INFO_EV_BATTERY_CAPACITY
+
+    const val EV_CURRENT_BATTERY_CAPACITY = VehiclePropertyIds.EV_CURRENT_BATTERY_CAPACITY
     const val EV_BATTERY_AVERAGE_TEMPERATURE = VehiclePropertyIds.EV_BATTERY_AVERAGE_TEMPERATURE
 
     // Static Properties
@@ -43,7 +45,8 @@ object CarProperties {
     )
     val optionalDynamicProperties = listOf(
         ENV_OUTSIDE_TEMPERATURE,
-        EV_BATTERY_AVERAGE_TEMPERATURE
+        EV_BATTERY_AVERAGE_TEMPERATURE,
+        EV_CURRENT_BATTERY_CAPACITY
     )
 
     val usedStaticProperties = listOf(
@@ -61,7 +64,8 @@ object CarProperties {
         EV_BATTERY_LEVEL to 0f,
         IGNITION_STATE to 0f,
         ENV_OUTSIDE_TEMPERATURE to 0f,
-        EV_BATTERY_AVERAGE_TEMPERATURE to 0f
+        EV_BATTERY_AVERAGE_TEMPERATURE to 0f,
+        EV_CURRENT_BATTERY_CAPACITY to 0f
     )
     fun getNameById(propertyId: Int) = when (propertyId) {
         PERF_VEHICLE_SPEED -> "Speed"
@@ -76,6 +80,7 @@ object CarProperties {
         INFO_MODEL_YEAR -> "Model year"
         DISTANCE_DISPLAY_UNITS -> "Distance unit"
         EV_BATTERY_AVERAGE_TEMPERATURE -> "Battery temperature"
+        EV_CURRENT_BATTERY_CAPACITY -> "Current battery capacity"
         else -> "unused car property $propertyId"
     }
 }

@@ -45,6 +45,15 @@ class CarPropertiesClient(
     private var car = Car.createCar(context)
     private var carPropertyManager = car.getCarManager(Car.PROPERTY_SERVICE) as CarPropertyManager
 
+    fun debugPrintAvailableProperties() {
+        InAppLogger.d("Available Car Properties:")
+        carPropertyManager.propertyList.forEach { propertyConfig ->
+            InAppLogger.d("    ${propertyConfig}")
+        }
+    }
+
+    fun availablePropertyIds(): List<Int> = carPropertyManager.propertyList.map { it.propertyId }
+
     fun <T>getProperty(propertyId: Int, areaId: Int = 0): T? {
 
         try {
@@ -73,6 +82,10 @@ class CarPropertiesClient(
     }
 
     fun updateProperty(propertyId: Int) {
+//        if (!checkPropertyAvailability(propertyId, 0)) {
+//            InAppLogger.w("[CarPropertiesClient.updateProperty] Property ${CarProperties.getNameById(propertyId)} ($propertyId) is not available")
+//            return
+//        }
         // if (emulatorMode && propertyId == CarProperties.ENV_OUTSIDE_TEMPERATURE && debugTemperatureAttempt < 2) return
         try {
             carPropertyManager.getProperty<Any>(propertyId, 0)?.let {
@@ -80,16 +93,18 @@ class CarPropertiesClient(
             }
             propertiesProcessor(propertyId)
         } catch (e: Exception) {
-            try {
-                if (e is PropertyNotAvailableException) {
-                    val errorMsg = "[CarPropertiesClient.updateProperty] Property is not available: ${PropertyNotAvailableErrorCode.toString(e.detailedErrorCode)}.\n\r${e.stackTraceToString()}"
-                    InAppLogger.logWithFirebase(errorMsg, Log.ERROR)
-                } else { throw e }
-            } catch (ee: Throwable) {
-                InAppLogger.e(ee.stackTraceToString())
-                val errorMsg = "[CarPropertiesClient.updateProperty] Failed to get Property ${CarProperties.getNameById(propertyId)} ($propertyId).\n\r${e.stackTraceToString()}"
-                InAppLogger.logWithFirebase(errorMsg, Log.ERROR)
-            }
+            InAppLogger.w("[CarPropertiesClient.updateProperty] Property ${CarProperties.getNameById(propertyId)} ($propertyId) is not available.")
+            InAppLogger.d("[CarPropertiesClient.updateProperty] ${e.message}")
+//            try {
+//                if (e is PropertyNotAvailableException) {
+//                    val errorMsg = "[CarPropertiesClient.updateProperty] Property is not available: ${PropertyNotAvailableErrorCode.toString(e.detailedErrorCode)}.\n\r${e.stackTraceToString()}"
+//                    InAppLogger.logWithFirebase(errorMsg, Log.ERROR)
+//                } else { throw e }
+//            } catch (ee: Throwable) {
+//                InAppLogger.e(ee.stackTraceToString())
+//                val errorMsg = "[CarPropertiesClient.updateProperty] Failed to get Property ${CarProperties.getNameById(propertyId)} ($propertyId).\n\r${e.stackTraceToString()}"
+//                InAppLogger.logWithFirebase(errorMsg, Log.ERROR)
+//            }
         }
 //        carPropertyManager.getProperty<Any>(propertyId, 0)?.let {
 //            carPropertiesData.update(it, allowInvalidTimestamps = true, doLog = false)
